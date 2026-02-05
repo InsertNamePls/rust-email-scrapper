@@ -60,7 +60,7 @@ impl Database {
         Ok(())
     }
 
-    pub async fn store_transaction(&self, data: &BankStatementData) -> Result<()> {
+    pub async fn store_statement(&self, data: &BankStatementData) -> Result<()> {
         // Insert statement
         let result = sqlx::query(
             r#"

@@ -12,7 +12,7 @@ use tracing::info;
 #[command(name = "email-scraper")]
 #[command(about = "Scrape bank statements from email PDFs", long_about = None)]
 struct Args {
-    #[arg(short, long, default_value = "false")]
+    #[arg(short, long, default_value_t = false)]
     dry_run: bool,
 }
 
@@ -71,7 +71,7 @@ async fn main() -> Result<()> {
             
             // Store in database
             info!("Storing data in database...");
-            db.store_transaction(&parsed_data).await?;
+            db.store_statement(&parsed_data).await?;
             
             info!("Successfully processed {}", filename);
         }
